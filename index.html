@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>T-DASH iframe 標準動作検証デモ</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <h1>T-DASH iframe 標準動作検証デモ</h1>
+    <p>親ページに配置した iframe の中で、クリック、ダブルクリック、入力、選択、チェック、ドラッグ&ドロップ、スクロールなどを検証できます。</p>
+  </header>
+
+  <main>
+    <section class="panel">
+      <h2>親ページ側</h2>
+      <p>まずT-DASHで「フレームを選択する」を使い、下の iframe に切り替えてから iframe 内の要素を操作してください。</p>
+      <div class="controls">
+        <button id="parent-click" type="button">親ページのボタン</button>
+        <span id="parent-status" class="status">未クリック</span>
+      </div>
+    </section>
+
+    <section class="panel iframe-panel">
+      <h2>検証対象 iframe</h2>
+      <iframe id="tdash-test-frame" name="tdash-test-frame" title="T-DASH standard action iframe test area" src="frame.html"></iframe>
+    </section>
+  </main>
+
+  <footer>
+    <p>Static demo for GitHub Pages. No external libraries.</p>
+  </footer>
+
+  <script>
+    document.getElementById('parent-click').addEventListener('click', () => {
+      document.getElementById('parent-status').textContent = '親ページ側ボタンをクリック済み';
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>iframe内テスト領域</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="frame-body">
+  <header class="frame-header">
+    <h1>iframe内テスト領域</h1>
+    <p id="frame-ready">iframe loaded</p>
+  </header>
+
+  <main class="frame-main">
+    <section class="panel grid">
+      <article>
+        <h2>クリック系</h2>
+        <button id="btn-click" type="button">要素をクリックする</button>
+        <button id="btn-hidden-click" type="button" class="hidden-target">表示後にクリック</button>
+        <button id="btn-show-hidden" type="button">隠しボタンを表示する</button>
+        <button id="btn-force" type="button" aria-label="強制クリック対象">覆われたボタン</button>
+        <div class="overlay" aria-hidden="true">overlay</div>
+        <p id="click-result" class="result">click: 未実行</p>
+      </article>
+
+      <article>
+        <h2>ダブルクリック</h2>
+        <div id="dblclick-cell" class="editable-cell" tabindex="0">このセルをダブルクリック</div>
+        <p id="dblclick-result" class="result">dblclick: 未実行</p>
+      </article>
+
+      <article>
+        <h2>マウスオーバー</h2>
+        <div id="hover-box" class="hover-box">ここにマウスオーバー</div>
+        <p id="hover-result" class="result">hover: 未実行</p>
+      </article>
+
+      <article>
+        <h2>入力</h2>
+        <label for="text-name">名前</label>
+        <input id="text-name" name="text-name" type="text" placeholder="例: tdash" />
+        <label for="textarea-note">メモ</label>
+        <textarea id="textarea-note" name="textarea-note" rows="3"></textarea>
+        <p id="input-result" class="result">input: 未入力</p>
+      </article>
+
+      <article>
+        <h2>チェックボックス / ラジオ</h2>
+        <label><input id="check-a" type="checkbox" value="a" /> チェックA</label>
+        <label><input id="check-b" type="checkbox" value="b" /> チェックB</label>
+        <label><input name="radio-plan" id="radio-basic" type="radio" value="basic" /> Basic</label>
+        <label><input name="radio-plan" id="radio-pro" type="radio" value="pro" /> Pro</label>
+        <p id="choice-result" class="result">choice: 未選択</p>
+      </article>
+
+      <article>
+        <h2>セレクト / 複数選択</h2>
+        <label for="select-single">単一選択</label>
+        <select id="select-single" name="select-single">
+          <option value="">選択してください</option>
+          <option value="tokyo">東京</option>
+          <option value="osaka">大阪</option>
+          <option value="fukuoka">福岡</option>
+        </select>
+        <label for="select-multi">複数選択</label>
+        <select id="select-multi" name="select-multi" multiple size="4">
+          <option value="click">クリック</option>
+          <option value="dblclick">ダブルクリック</option>
+          <option value="input">入力</option>
+          <option value="dragdrop">ドラッグ&ドロップ</option>
+        </select>
+        <p id="select-result" class="result">select: 未選択</p>
+      </article>
+    </section>
+
+    <section class="panel">
+      <h2>ドラッグ&ドロップ</h2>
+      <div class="drag-area">
+        <div id="drag-source" class="drag-item" draggable="true">drag me</div>
+        <div id="drop-target" class="drop-target">drop here</div>
+      </div>
+      <p id="drag-result" class="result">dragdrop: 未実行</p>
+    </section>
+
+    <section class="panel">
+      <h2>アラート / 確認</h2>
+      <button id="btn-alert" type="button">アラートを表示</button>
+      <button id="btn-confirm" type="button">確認ダイアログを表示</button>
+      <p id="dialog-result" class="result">dialog: 未実行</p>
+    </section>
+
+    <section class="panel tall-section">
+      <h2>スクロール対象</h2>
+      <p>下のボタンは iframe 内でスクロールしないと見えません。</p>
+      <button id="scroll-target" type="button">要素が見つかるまでスクロールする</button>
+      <p id="scroll-result" class="result">scroll: 未実行</p>
+    </section>
+
+
+
+    <section class="panel">
+      <h2>追加検証: タブ / 送信 / リンク / 待機 / ファイル</h2>
+      <div class="grid">
+        <article>
+          <h3>タブを選択する / 最新のタブに切り替える</h3>
+          <p>iframe内の操作から新しいブラウザタブを開きます。</p>
+          <button id="btn-open-tab-a" type="button">タブAを開く</button>
+          <button id="btn-open-tab-b" type="button">タブBを開く（最新タブ想定）</button>
+          <a id="link-open-tab" href="popup.html?from=iframe-link" target="_blank" rel="noopener">リンクで新しいタブを開く</a>
+          <p id="tab-result" class="result">tab: 未実行</p>
+        </article>
+
+        <article>
+          <h3>送信ボタンをクリックする</h3>
+          <form id="submit-form">
+            <label for="submit-name">送信用テキスト</label>
+            <input id="submit-name" name="submit-name" type="text" placeholder="送信テスト" />
+            <button id="btn-submit" type="submit">送信ボタン</button>
+          </form>
+          <p id="submit-result" class="result">submit: 未実行</p>
+        </article>
+
+        <article>
+          <h3>リンクをクリックする</h3>
+          <a id="normal-link" href="#link-clicked-area">ページ内リンクをクリック</a>
+          <div id="link-clicked-area" class="link-destination" tabindex="-1">リンク到達先</div>
+          <p id="link-result" class="result">link: 未実行</p>
+        </article>
+
+        <article>
+          <h3>要素が非表示になるまで待機する</h3>
+          <button id="btn-hide-message" type="button">3秒後にメッセージを非表示</button>
+          <div id="vanishing-message" class="vanishing-message">この要素が非表示になるまで待機</div>
+          <p id="wait-hidden-result" class="result">wait hidden: 未実行</p>
+        </article>
+
+        <article>
+          <h3>ファイルを添付する</h3>
+          <label for="file-upload">添付ファイル</label>
+          <input id="file-upload" name="file-upload" type="file" />
+          <p id="file-result" class="result">file: 未添付</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>総合ステータス</h2>
+      <pre id="state-dump" aria-live="polite">{}</pre>
+      <button id="btn-reset" type="button">状態をリセット</button>
+    </section>
+  </main>
+
+  <script src="frame.js"></script>
+</body>
+</html>

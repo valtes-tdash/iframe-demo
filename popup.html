@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>T-DASH iframe 新規タブ</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <h1>新しいタブ</h1>
+    <p>iframe内の操作から開かれたタブです。</p>
+  </header>
+  <main>
+    <section class="panel">
+      <h2 id="opened-tab-title">タブ切り替え確認ページ</h2>
+      <p id="opened-tab-status" class="status">opened: true</p>
+      <p>このページに切り替えられたら、「最新のタブに切り替える」「タブを選択する」の確認に使えます。</p>
+      <button id="popup-confirm-button" type="button">新規タブ側のボタン</button>
+      <p id="popup-result" class="result">popup: 未実行</p>
+    </section>
+  </main>
+  <script>
+    const params = new URLSearchParams(location.search);
+    const tab = params.get('tab') || params.get('from') || 'unknown';
+    document.title = `T-DASH iframe 新規タブ - ${tab}`;
+    document.querySelector('#opened-tab-status').textContent = `opened: ${tab}`;
+    document.querySelector('#popup-confirm-button').addEventListener('click', () => {
+      document.querySelector('#popup-result').textContent = 'popup: 新規タブ側でクリック済み';
+    });
+  </script>
+</body>
+</html>
